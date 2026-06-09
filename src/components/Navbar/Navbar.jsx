@@ -1,31 +1,61 @@
-import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
-import './Navbar.css'
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import "./Navbar.css";
+import Logo from "../../assets/logo.png";
 
-function Navbar({ cartCount }) {
-  const [mobileOpen, setMobileOpen] = useState(false)
+function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <nav className="navbar">
-      <div className="container nav-container">
-        <Link to="/" className="logo">✨ Mithai Mahal</Link>
-        
-        <div className={`nav-links ${mobileOpen ? 'open' : ''}`}>
-          <Link to="/" onClick={() => setMobileOpen(false)}>Home</Link>
-          <Link to="/about" onClick={() => setMobileOpen(false)}>About</Link>
-          <Link to="/products" onClick={() => setMobileOpen(false)}>Sweets</Link>
-          <Link to="/contact" onClick={() => setMobileOpen(false)}>Contact</Link>
-          <div className="cart-icon">
-            🛒 {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
+    <header className="navbar">
+      <div className="nav-container">
+
+        <Link to="/" className="brand">
+          <img
+            src={Logo}
+            alt="Shree Hari Om Sweets & Jalpan"
+            className="logo"
+          />
+
+          <div className="brand-text">
+            <h2>Shree Hari Om</h2>
+            <span>Sweets & Jalpan</span>
           </div>
-        </div>
-        
-        <div className="mobile-menu" onClick={() => setMobileOpen(!mobileOpen)}>
+        </Link>
+
+        <nav className={`nav-links ${mobileOpen ? "open" : ""}`}>
+          <Link to="/" onClick={() => setMobileOpen(false)}>
+            Home
+          </Link>
+
+          <Link to="/about" onClick={() => setMobileOpen(false)}>
+            About
+          </Link>
+
+          <Link to="/products" onClick={() => setMobileOpen(false)}>
+            Our Sweets
+          </Link>
+
+          <Link to="/contact" onClick={() => setMobileOpen(false)}>
+            Contact
+          </Link>
+
+          <button className="order-btn">
+            Order Now
+          </button>
+        </nav>
+
+        <button
+          className="mobile-menu"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label="Toggle Menu"
+        >
           ☰
-        </div>
+        </button>
+
       </div>
-    </nav>
-  )
+    </header>
+  );
 }
 
-export default Navbar
+export default Navbar;

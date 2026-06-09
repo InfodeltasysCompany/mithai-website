@@ -1,75 +1,181 @@
 import React from "react";
+import { motion } from "framer-motion";
+import {
+  FaUsers,
+  FaUtensils,
+  FaAward,
+  FaStar
+} from "react-icons/fa";
 import "./Hero.css";
-import Home from "../../assets/hero-mithai.jpg";
+import HeroImage from "../../assets/logo.png";
 
 function Hero() {
   return (
     <section className="hero">
-      <div className="container hero-wrapper">
 
-        <div className="hero-left">
-          <span className="hero-tag">
-            ✨ Authentic Indian Sweets Since 1965
-          </span>
+      <div className="blob blob1"></div>
+      <div className="blob blob2"></div>
+
+      <div className="hero-container">
+
+        {/* Left Side */}
+        <motion.div
+          className="hero-content"
+          initial={{ opacity: 0, x: -80 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+
+          <motion.span
+            className="hero-badge"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+          >
+            🕉️ चौक, वाराणसी • बनारसी स्वाद की पहचान
+          </motion.span>
 
           <h1>
-            Experience the
-            <span className="gradient-text"> Sweet Legacy </span>
-            of India
+            बनारस का
+            <span> असली स्वाद</span>
           </h1>
 
+          <h2>
+            गरमा-गरम कचौड़ी, जलेबी और समोसा
+          </h2>
+
           <p>
-            Crafted with pure desi ghee, premium ingredients, and
-            traditional recipes that have delighted generations.
+            श्री हरि ओम जलपान में आपका स्वागत है।
+            वर्षों से हम बनारस के पारंपरिक स्वाद को
+            अपने ग्राहकों तक पहुँचा रहे हैं।
+            ताज़ी कचौड़ी-सब्जी, कुरकुरी जलेबी,
+            स्वादिष्ट समोसे और अन्य व्यंजन
+            शुद्ध सामग्री एवं पारंपरिक विधि से तैयार किए जाते हैं।
           </p>
 
           <div className="hero-buttons">
-            <button className="primary-btn">
-              Order Now
-            </button>
 
-            <button className="secondary-btn">
-              View Menu
-            </button>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="primary-btn"
+            >
+              अभी ऑर्डर करें
+            </motion.button>
+
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              className="secondary-btn"
+            >
+              मेन्यू देखें
+            </motion.button>
+
           </div>
 
-          <div className="hero-features">
-            <div className="feature-item">
-              <h3>50+</h3>
-              <p>Mithai Varieties</p>
+          <div className="hero-stats">
+
+            <div className="stat-card">
+              <FaUsers />
+              <h3>5000+</h3>
+              <p>संतुष्ट ग्राहक</p>
             </div>
 
-            <div className="feature-item">
-              <h3>10K+</h3>
-              <p>Happy Customers</p>
+            <div className="stat-card">
+              <FaUtensils />
+              <h3>20+</h3>
+              <p>स्वादिष्ट व्यंजन</p>
             </div>
 
-            <div className="feature-item">
-              <h3>60+</h3>
-              <p>Years Legacy</p>
+            <div className="stat-card">
+              <FaAward />
+              <h3>25+</h3>
+              <p>विश्वास के वर्ष</p>
             </div>
+
           </div>
-        </div>
 
-        <div className="hero-right">
-          <div className="circle-bg"></div>
+        </motion.div>
 
-          <img
-            src={Home}
-            alt="Premium Mithai"
+        {/* Right Side */}
+
+        <motion.div
+          className="hero-image-section"
+          initial={{ opacity: 0, x: 80 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1 }}
+        >
+
+          <div className="glass-circle"></div>
+
+          <motion.img
+            src={HeroImage}
+            alt="श्री हरि ओम जलपान"
             className="hero-image"
+            animate={{
+              y: [0, -15, 0]
+            }}
+            transition={{
+              duration: 4,
+              repeat: Infinity
+            }}
           />
 
-          <div className="floating-card card-1">
-            🥇 Pure Desi Ghee
-          </div>
+          <motion.div
+            className="floating-card card1"
+            animate={{
+              y: [0, -10, 0]
+            }}
+            transition={{
+              duration: 3,
+              repeat: Infinity
+            }}
+          >
+            🥨 ताज़ी जलेबी
+          </motion.div>
 
-          <div className="floating-card card-2">
-            🚚 Same Day Delivery
-          </div>
-        </div>
+          <motion.div
+            className="floating-card card2"
+            animate={{
+              y: [0, 10, 0]
+            }}
+            transition={{
+              duration: 4,
+              repeat: Infinity
+            }}
+          >
+            🥟 गरमा-गरम समोसा
+          </motion.div>
+
+          <motion.div
+            className="floating-card card3"
+            animate={{
+              y: [0, -15, 0]
+            }}
+            transition={{
+              duration: 5,
+              repeat: Infinity
+            }}
+          >
+            🍛 कचौड़ी-सब्जी
+          </motion.div>
+
+          <motion.div
+            className="rating-card"
+            animate={{
+              scale: [1, 1.05, 1]
+            }}
+            transition={{
+              duration: 3,
+              repeat: Infinity
+            }}
+          >
+            <FaStar />
+            <span>4.9 रेटिंग</span>
+          </motion.div>
+
+        </motion.div>
 
       </div>
+
     </section>
   );
 }
